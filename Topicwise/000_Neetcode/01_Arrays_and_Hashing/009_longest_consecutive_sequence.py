@@ -20,16 +20,21 @@ from typing import List
 
 class Solution:
     def longestConsecutive(self, nums: List[int]) -> int:
-        num_set = set(nums)  # O(1) lookup; converting to set also removes duplicates
-        best = 0
 
-        for num in num_set:
-            # only start counting from the beginning of a sequence;
-            # skipping if (num-1) exists avoids re-counting the same sequence
-            if num - 1 not in num_set:
-                length = 1
-                while num + length in num_set:
-                    length += 1
-                best = max(best, length)
+        hs = set(nums)
 
-        return best
+        max_len = 0
+
+        for num in nums:
+            if num - 1 not in hs:
+
+                l = 1
+                curr_num = num
+
+                while curr_num + 1 in hs:
+                    curr_num += 1
+                    l += 1
+
+                max_len = max(l, max_len)
+
+        return max_len

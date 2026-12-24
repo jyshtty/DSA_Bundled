@@ -33,3 +33,9 @@ class Solution:
                 stack.append(ch)
 
         return len(stack) == 0  # unmatched opening brackets would remain
+
+if __name__ == "__main__":
+    ans = Solution().isValid("()")
+    print(ans)
+    ans = Solution().isValid("()[]{}")
+    print(ans)

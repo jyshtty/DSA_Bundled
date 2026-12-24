@@ -21,19 +21,28 @@ from typing import List
 
 class Solution:
     def trap(self, height: List[int]) -> int:
-        left, right = 0, len(height) - 1
-        left_max, right_max = height[left], height[right]
-        water = 0
 
-        while left < right:
-            if left_max <= right_max:
-                left += 1
-                left_max = max(left_max, height[left])
-                # water at this cell is bounded by the shorter side (left_max)
-                water += left_max - height[left]
-            else:
-                right -= 1
-                right_max = max(right_max, height[right])
-                water += right_max - height[right]
+        l = len(height)
 
-        return water
+        tallest_to_left = [0] * l
+        tallest_to_right = [0] * l
+
+        max_to_left = height[0]
+
+        for i in range(1, l):
+            tallest_to_left[i] = max_to_left
+            max_to_left = max(max_to_left, height[i])
+
+        max_to_right = height[-1]
+
+        for i in range(l - 2, -1, -1):
+            tallest_to_right[i] = max_to_right
+            max_to_right = max(max_to_right, height[i])
+
+        ans = 0
+
+        for i in range(1, l - 1):
+            ans += max(0, min(tallest_to_left[i], tallest_to_right[i]) - height[i])
+
+        return ans
+

@@ -15,4 +15,7 @@ class Solution:
             last_seen[s[r]] = r
         
         return max_len
-        
+
+if __name__ == "__main__":
+    sol = Solution()
+    print(sol.lengthOfLongestSubstring("abcabcbb"))

@@ -22,13 +22,14 @@ class Solution:
         if len(s) != len(t):
             return False
 
-        count = {}
-        for ch in s:
-            count[ch] = count.get(ch, 0) + 1
+        from collections import Counter
 
-        for ch in t:
-            if ch not in count or count[ch] == 0:
-                return False
-            count[ch] -= 1  # decrement so overuse of a char is caught (e.g. "aa" vs "ab")
+        counter_s= Counter(s)
+        counter_t= Counter(t)
 
-        return True
+        return counter_s== counter_t
+
+if __name__ == "__main__":
+    solution = Solution()
+    print(solution.isAnagram("anagram", "nagaram"))
+

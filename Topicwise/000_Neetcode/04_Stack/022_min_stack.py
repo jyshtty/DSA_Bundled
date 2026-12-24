@@ -8,6 +8,7 @@ Description:
 
 Examples:
     MinStack minStack = new MinStack()
+    MinStack minStack = new MinStack()
     minStack.push(-2)
     minStack.push(0)
     minStack.push(-3)

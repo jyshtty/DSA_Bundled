@@ -26,8 +26,7 @@ class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
         seen = {}  # maps value -> index so we can look up the complement in O(1)
         for i, num in enumerate(nums):
-            complement = target - num
-            if complement in seen:
-                return [seen[complement], i]
+            if (target - num) in seen:
+                return [seen[target - num], i]
             seen[num] = i  # store after check to avoid using the same index twice
         return []

@@ -23,19 +23,15 @@ from typing import List
 class Solution:
     def productExceptSelf(self, nums: List[int]) -> List[int]:
         n = len(nums)
-        result = [1] * n
 
-        # first pass: result[i] holds product of everything to the LEFT of i
-        prefix = 1
-        for i in range(n):
-            result[i] = prefix
-            prefix *= nums[i]
+        pre_prod = [1] * n
 
-        # second pass: multiply in product of everything to the RIGHT of i
-        # reusing result[] avoids allocating a separate suffix array
-        suffix = 1
-        for i in range(n - 1, -1, -1):
-            result[i] *= suffix
-            suffix *= nums[i]
+        for i in range(1, len(pre_prod)):
+            pre_prod[i] = nums[i - 1] * pre_prod[i - 1]
 
-        return result
+        next_prod = nums[-1]
+        for i in range(len(pre_prod) - 2, -1, -1):
+            pre_prod[i] = pre_prod[i] * next_prod
+            next_prod = next_prod * nums[i]
+
+        return pre_prod

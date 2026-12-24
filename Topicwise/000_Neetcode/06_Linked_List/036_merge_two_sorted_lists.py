@@ -40,5 +40,9 @@ class Solution:
                 l2 = l2.next
             curr = curr.next
 
-        curr.next = l1 if l1 else l2  # attach the remaining non-empty list
+        if l1:
+            curr.next = l1
+        else:
+            curr.next = l2
+
         return dummy.next

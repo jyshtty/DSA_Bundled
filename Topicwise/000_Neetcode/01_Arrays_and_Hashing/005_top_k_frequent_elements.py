@@ -18,24 +18,31 @@ Constraints:
 """
 
 from typing import List
-from collections import Counter
 
 
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        count = Counter(nums)
 
-        # bucket[i] holds all numbers that appear exactly i times
-        # max frequency can't exceed len(nums), so we size buckets accordingly
-        buckets = [[] for _ in range(len(nums) + 1)]
-        for num, freq in count.items():
-            buckets[freq].append(num)
+        from collections import Counter
 
-        result = []
-        # iterate from highest frequency downward to collect top-k
-        for freq in range(len(buckets) - 1, 0, -1):
-            for num in buckets[freq]:
-                result.append(num)
-                if len(result) == k:
-                    return result
-        return result
+        fm = Counter(nums)
+
+        from heapq import heapify, heappush, heappop
+        heap = []
+
+        for key, v in fm.items():
+            heappush(heap, (v, key))
+
+            if len(heap) > k:
+                heappop(heap)
+
+        ans = []
+        for item in heap:
+            ans.append(item[1])
+
+        return ans
+
+
+
+
+

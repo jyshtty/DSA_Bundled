@@ -28,8 +28,16 @@ class Solution:
         groups = defaultdict(list)
 
         for word in strs:
-            # sorted chars form a canonical key shared by all anagrams of a word
-            key = tuple(sorted(word))
+
+            freq = [0] * 26
+            for char in word:
+                freq[ord(char) - ord("a")] += 1
+
+            key = tuple(freq)
             groups[key].append(word)
 
-        return list(groups.values())
+        ans = []
+        for value in groups.values():
+            ans.append(value)
+
+        return ans
